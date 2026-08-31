@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { getEnv, json, supabaseAdmin, flutterwaveVerifyReference } from '../_lib';
+import { getEnv, json, supabaseAdmin, flutterwaveVerifyReference } from '../_lib.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   if (req.method !== 'GET') return json(res, 405, { error: 'method_not_allowed' });

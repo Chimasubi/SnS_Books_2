@@ -63,9 +63,14 @@ export async function flutterwaveCreatePayment(params: {
       customizations: { title: 'SNS Books', description: params.description },
     }),
   });
-  const data = (await res.json()) as { status?: string; message?: string; data?: { link?: string } };
-  if (!data.link) throw new Error(data.message ?? 'Flutterwave did not return a payment link.');
-  return { link: data.link };
+  const data = (await res.json()) as {
+    status?: string;
+    message?: string;
+    data?: { link?: string };
+  };
+  const link = data.data?.link;
+  if (!link) throw new Error(data.message ?? 'Flutterwave did not return a payment link.');
+  return { link };
 }
 
 export async function flutterwaveVerifyReference(txRef: string): Promise<{
