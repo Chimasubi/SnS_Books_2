@@ -48,15 +48,15 @@ export const seedUsers: User[] = [
 
 export const seedAuthor: Author = {
   id: PRIMARY_AUTHOR_ID,
-  name: 'Fredrick Bundala',
+  name: 'Frederick Bundala',
   slug: 'fredrick-bundala-skywalker',
   tagline: "Journalist · Media leader · Author · 'The SkyWalker'",
   badge: 'Founder, SNS',
   country: 'Tanzania',
   portraitNote:
-    '[ Placeholder portrait — replace with an approved photograph of Fredrick Bundala (The SkyWalker) via the admin. ]',
+    '[ Placeholder portrait — public/walker/portrait.svg shows a clearly marked artist placeholder. Replace it with an approved photograph of Frederick Bundala (The SkyWalker) via the admin. ]',
   bio: [
-    "Fredrick Bundala, widely known as 'The SkyWalker', is a Tanzanian media leader and journalist, and the founder of Simulizi na Sauti (SNS), a premium African media organisation. This biography is a placeholder and will be replaced with official copy when it is provided.",
+    "Frederick Bundala, widely known as 'The SkyWalker', is a Tanzanian media leader and journalist, and the founder of Simulizi na Sauti (SNS), a premium African media organisation. This biography is a placeholder and will be replaced with official copy when it is provided.",
   ],
   quote:
     'Every story we tell is a life we choose to carry forward. – Placeholder quote',
@@ -70,7 +70,7 @@ export const seedAuthor: Author = {
       id: 't-beginning',
       label: 'Beginning',
       title: 'Origins',
-      body: 'Placeholder — Fredrick\u2019s early years will appear here when provided.',
+      body: 'Placeholder — Frederick\u2019s early years will appear here when provided.',
     },
     {
       id: 't-career',

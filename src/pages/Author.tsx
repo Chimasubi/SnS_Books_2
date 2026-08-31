@@ -140,4 +140,4 @@ export function Author() {
   );
 }
 
-const AUTHOR_PORTRAIT = '/walker/main.jpg';
+const AUTHOR_PORTRAIT = '/walker/portrait.svg';

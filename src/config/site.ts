@@ -1,7 +1,7 @@
 export const APP_NAME = 'SNS Books';
 export const APP_SHORT_NAME = 'SNS Books';
 export const BRAND_NAME = 'SIMULIZI NA SAUTI';
-export const AUTHOR_NAME = 'Fredrick Bundala';
+export const AUTHOR_NAME = 'Frederick Bundala';
 export const AUTHOR_ALIAS = 'The SkyWalker';
 export const AUTHOR_DISPLAY = `${AUTHOR_NAME} '${AUTHOR_ALIAS}'`;
 export const TAGLINE = 'Stories. Lives. Legacies.';
@@ -22,6 +22,7 @@ export const NAV_LINKS = [
   { label: 'Books', to: '/books' },
   { label: 'The Author', to: '/author' },
   { label: 'About SNS', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export const DEMO_CREDENTIALS = {

@@ -72,7 +72,7 @@ export function Books() {
           <h1 className="page-title mt-2">BOOKS</h1>
           <p className="page-sub">
             Five books. One remarkable journey. Explore the launch collection of
-            Fredrick Bundala, published by SNS Books.
+            Frederick Bundala, published by SNS Books.
           </p>
         </Reveal>
       </section>

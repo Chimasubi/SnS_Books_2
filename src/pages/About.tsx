@@ -62,7 +62,7 @@ export function About() {
           <p className="page-sub" style={{ maxWidth: 640 }}>
             SNS Books is the digital publishing arm of Simulizi na Sauti (SNS) — a premium home
             for stories, books, experiences and legacies. It opens with five books by
-            Fredrick Bundala, and is built to grow into a full publishing ecosystem.
+            Frederick Bundala, and is built to grow into a full publishing ecosystem.
           </p>
           <p className="mt-5" style={{ color: 'var(--sns-text-secondary)', lineHeight: 'var(--lh-relaxed)', maxWidth: 640 }}>
             {TAGLINE} The platform brings the SNS brand — cinematic, African, premium and

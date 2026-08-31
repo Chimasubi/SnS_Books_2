@@ -1,13 +1,13 @@
 {
-  "name": "SNS Books",
+  "name": "SNS Books — Stories. Lives. Legacies.",
   "short_name": "SNS Books",
-  "description": "A premium digital home for stories, books, experiences and legacies.",
+  "description": "Discover the books, stories and experiences of Frederick Bundala through SNS Books.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FF6A00",
   "categories": ["books", "education", "entertainment"],
   "icons": [
     {

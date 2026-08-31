@@ -13,6 +13,7 @@ import { Books } from '@/pages/Books';
 import { BookDetails } from '@/pages/BookDetails';
 import { Author } from '@/pages/Author';
 import { About } from '@/pages/About';
+import { Contact } from '@/pages/Contact';
 import { SearchPage } from '@/pages/Search';
 import { Login } from '@/pages/Login';
 import { Register } from '@/pages/Register';
@@ -86,6 +87,7 @@ export function App() {
         <Route path="/books/:slug" element={<PublicShell><BookDetails /></PublicShell>} />
         <Route path="/author" element={<PublicShell><Author /></PublicShell>} />
         <Route path="/about" element={<PublicShell><About /></PublicShell>} />
+        <Route path="/contact" element={<PublicShell><Contact /></PublicShell>} />
         <Route path="/search" element={<PublicShell><SearchPage /></PublicShell>} />
 
         <Route path="/login" element={<Login />} />

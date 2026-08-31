@@ -2,9 +2,50 @@
 /* Admin layout                                                        */
 /* ------------------------------------------------------------------ */
 
+/* The admin dashboard keeps a committed dark palette, independent of
+   the light public theme. All tokens below are scoped to .admin. */
 .admin {
   min-height: 100vh;
-  background: var(--sns-black);
+  background: #0b0d12;
+  --sns-surface: #11141b;
+  --sns-elevated: #161921;
+  --sns-elevated-2: #1d2028;
+  --sns-border: #262a34;
+  --sns-border-soft: rgba(255, 255, 255, 0.08);
+  --sns-black: #050505;
+  --sns-white: #ffffff;
+  --sns-ink: #ffffff;
+  --sns-text: #ffffff;
+  --sns-soft: #e8e8e8;
+  --sns-muted: #9aa1ac;
+  --sns-muted-2: #6b6f79;
+  --sns-text-muted: #9aa1ac;
+  --sns-text-secondary: #e8e8e8;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+.admin .input,
+.admin .select,
+.admin .textarea {
+  background: var(--sns-elevated);
+  color: var(--sns-white);
+}
+
+.admin .searchbox {
+  background: var(--sns-elevated);
+  color: var(--sns-muted);
+}
+
+.admin .searchbox .input {
+  background: transparent;
+  color: var(--sns-white);
+}
+
+.admin .select option {
+  background: var(--sns-elevated);
+  color: var(--sns-white);
 }
 
 .admin-shell {

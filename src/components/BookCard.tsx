@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { BookWithAuthor } from '@/types';
 import { CoverArt } from '@/components/CoverArt';
 import { ProgressBar } from '@/components/ui';
 import { Reveal } from '@/components/Reveal';
-import { IconArrowRight, IconCheck } from '@/components/icons';
+import { IconArrowRight, IconBookmark, IconCheck } from '@/components/icons';
 import { formatMoney } from '@/lib/format';
 
 type Ownership = 'purchased' | 'sample' | 'none';
@@ -21,25 +22,61 @@ export function statusLabel(book: BookWithAuthor): { label: string; tone: string
   return { label: 'Available', tone: 'chip-success' };
 }
 
+const SAVED_KEY = 'sns.saved-books';
+
+function readSaved(): Set<string> {
+  try {
+    const raw = window.localStorage.getItem(SAVED_KEY);
+    return raw ? new Set(JSON.parse(raw)) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+function writeSaved(ids: Set<string>) {
+  try {
+    window.localStorage.setItem(SAVED_KEY, JSON.stringify([...ids]));
+  } catch {
+    /* storage unavailable — ignore */
+  }
+}
+
 export function BookCard({
   book,
   owned = false,
   progress,
+  variant = 'standard',
+  number,
 }: {
   book: BookWithAuthor;
   owned?: boolean;
   progress?: number | null;
+  variant?: 'standard' | 'collection';
+  number?: string;
 }) {
   const price = formatMoney(book.price.amount, book.price.currency);
   const status = statusLabel(book);
   const showDemo = book.demo && book.status !== 'draft';
+  const [saved, setSaved] = useState(() => readSaved().has(book.id));
+  const collection = variant === 'collection';
+
+  const toggleSaved = () => {
+    setSaved((prev) => {
+      const nextSet = readSaved();
+      if (prev) nextSet.delete(book.id);
+      else nextSet.add(book.id);
+      writeSaved(nextSet);
+      return !prev;
+    });
+  };
 
   return (
-    <article className="book-card">
+    <article className={`book-card${collection ? ' book-card--collection' : ''}`}>
       <Link to={`/books/${book.slug}`} className="book-card-cover-link" aria-label={`View ${book.title}`}>
         <CoverArt book={book} className="book-card-cover" />
+        {number && <span className="book-card-index">{number}</span>}
         {showDemo && <span className="book-card-demo">DEMO EDITION</span>}
-        {progress !== undefined && progress !== null && progress >= 0 && (
+        {!collection && progress !== undefined && progress !== null && progress >= 0 && (
           <div className="book-card-progress">
             <div className="row-between mb-1">
               <span className="book-card-progress-label">{Math.round(progress)}% read</span>
@@ -50,18 +87,35 @@ export function BookCard({
         )}
       </Link>
       <div className="book-card-body">
-        <div className="row-between">
-          <span className="book-card-edition">{book.eduNumber}</span>
-          <span className={`chip ${status.tone}`}>{status.label}</span>
-        </div>
+        {!collection && (
+          <div className="row-between">
+            <span className="book-card-edition">{book.eduNumber}</span>
+            <span className={`chip ${status.tone}`}>{status.label}</span>
+          </div>
+        )}
         <h3 className="book-card-title">
           <Link to={`/books/${book.slug}`}>{book.title}</Link>
         </h3>
         <p className="book-card-author">{book.author?.name ?? 'SNS Books'}</p>
-        <p className="book-card-desc">{book.description.slice(0, 110)}{book.description.length > 110 ? '…' : ''}</p>
+        {!collection && (
+          <p className="book-card-desc">
+            {book.description.slice(0, 110)}
+            {book.description.length > 110 ? '…' : ''}
+          </p>
+        )}
         <div className="row-between book-card-foot">
           <span className="book-card-price">{price}</span>
-          {owned ? (
+          {collection ? (
+            <button
+              type="button"
+              className={`book-card-save${saved ? ' saved' : ''}`}
+              onClick={toggleSaved}
+              aria-pressed={saved}
+              aria-label={`${saved ? 'Remove bookmark for' : 'Bookmark'} ${book.title}`}
+            >
+              <IconBookmark size={16} />
+            </button>
+          ) : owned ? (
             <Link to={`/read/${book.id}`} className="btn btn-outline btn-sm">
               <IconCheck size={14} /> Read
             </Link>

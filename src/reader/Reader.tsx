@@ -338,7 +338,7 @@ export function ReaderPage() {
         {isLast && !access.entitlement && (
           <div className="reader-end-card">
             <span className="reader-locked-icon"><IconLock size={22} /></span>
-            <h2>Want to continue Fredrick's story?</h2>
+            <h2>Want to continue Frederick's story?</h2>
             <p className="muted" style={{ lineHeight: 'var(--lh-relaxed)' }}>
               You've reached the end of the free sample. The complete book unlocks every
               remaining chapter and joins your library instantly.

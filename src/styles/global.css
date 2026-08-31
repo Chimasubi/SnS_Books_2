@@ -1,10 +1,10 @@
 @import './tokens.css';
 
-/* Base color lives on <html> so the ambient glow layers (body::before/::after,
-   z-index -1) paint above it instead of being hidden behind it. */
+/* Base color lives on <html>; ambient glow layers (body::before/::after)
+   paint above it. The white edition keeps a clean, warm-white canvas. */
 html {
-  background: var(--sns-black);
-  background-color: var(--sns-black);
+  background: var(--sns-bg);
+  background-color: var(--sns-bg);
 }
 
 body {
@@ -20,7 +20,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: var(--fw-extrabold);
   letter-spacing: var(--tracking-tight);
   line-height: var(--lh-tight);
-  color: var(--sns-white);
+  color: var(--sns-text);
 }
 
 p {
@@ -143,25 +143,25 @@ p {
 
 .btn-primary {
   --btn-bg: linear-gradient(135deg, var(--sns-orange) 0%, var(--sns-orange-strong) 100%);
-  --btn-color: var(--sns-black);
+  --btn-color: #ffffff;
   --btn-border: transparent;
-  box-shadow: 0 1px 0 var(--sns-orange-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 1px 0 var(--sns-orange-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-primary:hover {
-  box-shadow: var(--glow-orange), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: var(--glow-orange), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-outline {
-  --btn-bg: transparent;
-  --btn-color: var(--sns-white);
+  --btn-bg: #ffffff;
+  --btn-color: var(--sns-ink);
   --btn-border: var(--sns-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: 0 1px 2px rgba(16, 19, 28, 0.04), inset 0 0 0 1px rgba(16, 19, 28, 0.02);
 }
 
 .btn-outline:hover {
-  --btn-border: var(--sns-muted);
-  background: rgba(255, 255, 255, 0.04);
+  --btn-border: var(--sns-muted-2);
+  background: var(--sns-bg-warm);
 }
 
 .btn-ghost {
@@ -171,8 +171,8 @@ p {
 }
 
 .btn-ghost:hover {
-  --btn-color: var(--sns-white);
-  background: rgba(255, 255, 255, 0.05);
+  --btn-color: var(--sns-orange);
+  background: rgba(255, 106, 0, 0.07);
 }
 
 .btn-danger {
@@ -204,14 +204,12 @@ p {
   height: 18px;
   border-radius: 50%;
   border: 2px solid currentColor;
-  border-color: var(--sns-black) transparent var(--sns-black) transparent;
+  border-color: var(--sns-ink) transparent var(--sns-ink) transparent;
   animation: spin 0.8s linear infinite;
 }
 
-.btn-primary.btn-loading::after,
-.btn-outline.btn-loading::after,
-.btn-ghost.btn-loading::after {
-  border-color: var(--sns-white) transparent var(--sns-white) transparent;
+.btn-primary.btn-loading::after {
+  border-color: #ffffff transparent #ffffff transparent;
 }
 
 @keyframes spin {
@@ -244,10 +242,10 @@ p {
   width: 100%;
   min-height: 46px;
   padding: var(--space-3) var(--space-4);
-  background: var(--sns-elevated);
+  background: #ffffff;
   border: 1px solid var(--sns-border);
   border-radius: var(--radius-sm);
-  color: var(--sns-white);
+  color: var(--sns-ink);
   font-size: var(--fs-md);
   transition: border-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
@@ -281,8 +279,8 @@ p {
 }
 
 .select option {
-  background: var(--sns-elevated);
-  color: var(--sns-white);
+  background: #ffffff;
+  color: var(--sns-ink);
 }
 
 .textarea {
@@ -299,7 +297,7 @@ p {
   padding: 0 var(--space-3);
   border: 1px solid var(--sns-border);
   border-radius: var(--radius-sm);
-  background: var(--sns-elevated);
+  background: #ffffff;
   color: var(--sns-muted);
 }
 
@@ -451,6 +449,7 @@ p {
 .orange { color: var(--sns-orange); }
 .uppercase { text-transform: uppercase; }
 .tracked { letter-spacing: var(--tracking-wider); }
+.nowrap { white-space: nowrap; }
 
 .text-center { text-align: center; }
 
@@ -488,7 +487,7 @@ p {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 106, 0, 0.08),
+    rgba(255, 255, 255, 0.9),
     transparent
   );
   transform: translateX(-100%);
@@ -516,13 +515,13 @@ body::after {
 
 body::before {
   background:
-    radial-gradient(42% 34% at 78% 0%, rgba(255, 106, 0, 0.07), transparent 70%),
-    radial-gradient(36% 30% at 8% 30%, rgba(255, 122, 36, 0.045), transparent 72%),
-    radial-gradient(50% 40% at 50% 110%, rgba(255, 106, 0, 0.05), transparent 72%);
+    radial-gradient(42% 34% at 78% 0%, rgba(255, 106, 0, 0.06), transparent 70%),
+    radial-gradient(36% 30% at 8% 30%, rgba(255, 122, 36, 0.04), transparent 72%),
+    radial-gradient(50% 40% at 50% 110%, rgba(255, 106, 0, 0.04), transparent 72%);
 }
 
 body::after {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(16, 19, 28, 0.016) 1px, transparent 1px);
   background-size: 100% 64px;
 }
 

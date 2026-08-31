@@ -7,7 +7,7 @@
  *    deliberately NOT precached here. Offline reading caches are managed by the
  *    application layer per signed-in user (see src/services/offline.service.ts).
  */
-const VERSION = 'sns-books-v1';
+const VERSION = 'sns-books-v2-white';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 

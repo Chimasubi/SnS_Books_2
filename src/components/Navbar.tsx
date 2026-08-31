@@ -81,7 +81,7 @@ export function Navbar() {
               onClick={() => setSearchOpen(true)}
               aria-label="Search books"
             >
-              <IconSearch size={20} />
+              <IconSearch size={18} />
             </button>
             {user ? (
               <div className="nav-auth">
@@ -96,10 +96,11 @@ export function Navbar() {
                 </Link>
               </div>
             ) : (
-              <Link to="/login" className="btn btn-outline btn-sm nav-signin">
-                Sign In
-              </Link>
+              <Link to="/login" className="nav-auth-link nav-signin">Sign In</Link>
             )}
+            <Link to="/books" className="btn btn-primary btn-sm nav-cta">
+              Get a Book <IconArrowRight size={15} />
+            </Link>
             <button className="icon-btn nav-burger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
               <IconMenu size={22} />
             </button>

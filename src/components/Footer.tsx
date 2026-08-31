@@ -14,7 +14,7 @@ const COLUMNS = [
   {
     heading: 'AUTHOR',
     links: [
-      { label: "Fredrick Bundala 'The SkyWalker'", to: '/author' },
+      { label: "Frederick Bundala 'The SkyWalker'", to: '/author' },
       { label: 'His Journey', to: '/author#journey' },
     ],
   },
@@ -22,7 +22,7 @@ const COLUMNS = [
     heading: 'SUPPORT',
     links: [
       { label: 'Help', to: '/about#help' },
-      { label: 'Contact', to: '/about#contact' },
+      { label: 'Contact', to: '/contact' },
       { label: 'Terms', to: '/about#terms' },
       { label: 'Privacy', to: '/about#privacy' },
     ],
