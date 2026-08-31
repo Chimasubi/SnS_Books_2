@@ -20,6 +20,7 @@ export const SUPPORTED_CURRENCIES = ['TZS', 'USD', 'EUR', 'GBP'] as const;
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Books', to: '/books' },
+  { label: 'E-books', to: '/ebooks' },
   { label: 'The Author', to: '/author' },
   { label: 'About SNS', to: '/about' },
   { label: 'Contact', to: '/contact' },

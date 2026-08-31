@@ -14,6 +14,7 @@ import {
   saveProgress,
   trackEvent,
 } from '@/lib/store';
+import { isSupabaseConfigured, requireSupabase } from '@/lib/supabase';
 import { DEFAULT_READER_PREFS } from '@/config/site';
 
 export class AccessDeniedError extends Error {}
@@ -25,6 +26,23 @@ export interface ReaderAccess {
   entitlement: boolean;
   sample: boolean;
   watermark: string | null;
+}
+
+async function hasEntitlementFor(userId: string | null, book: Book): Promise<boolean> {
+  if (!userId) return false;
+  if (isSupabaseConfigured()) {
+    // Commerce entitlements are keyed by book slug, but reader books use book.id
+    // from the static catalogue (which equals the commerce book_id/slug seed).
+    const { data, error } = await requireSupabase()
+      .from('entitlements')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('book_slug', book.slug)
+      .eq('revoked', false)
+      .maybeSingle();
+    return Boolean(!error && data);
+  }
+  return hasEntitlement(userId, book.id);
 }
 
 export async function getReaderAccess(
@@ -43,14 +61,13 @@ export async function getReaderAccess(
   }
   const chapters = getChapters(bookId, true);
   const sample = isSampleChapter(book, chapter);
-  const entitlement = userId ? hasEntitlement(userId, bookId) : false;
+  const entitlement = await hasEntitlementFor(userId, book);
 
-  if (!canReadChapter(userId, book, chapter)) {
-    throw new AccessDeniedError(
-      sample
-        ? 'Sample chapters are open to everyone.'
-        : 'This chapter is part of the complete book. Purchase to continue reading.',
-    );
+  if (!canReadChapter(userId, book, chapter) && !(sample && userId)) {
+    if (sample) throw new AccessDeniedError('Sign in to read sample chapters.');
+  }
+  if (!sample && !entitlement) {
+    throw new AccessDeniedError('This chapter is part of the complete book. Purchase to continue reading.');
   }
 
   const settings = getSettings();
@@ -77,11 +94,12 @@ export function getChapterRange(chapters: Chapter[], current: Chapter): ChapterR
 export function recordProgress(data: {
   userId: string;
   bookId: string;
+  bookSlug?: string;
   chapterId: string;
   position: number;
   percentage: number;
 }): void {
-  saveProgress(data);
+  void saveProgress({ ...data, bookSlug: data.bookSlug ?? data.bookId });
 }
 
 export function recordRead(userId: string | null, bookId: string, type: 'book_view' | 'reader_open' | 'reader_complete' | 'sample_read'): void {

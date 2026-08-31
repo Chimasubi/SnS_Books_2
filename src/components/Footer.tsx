@@ -7,6 +7,7 @@ const COLUMNS = [
     heading: 'BOOKS',
     links: [
       { label: 'All Books', to: '/books' },
+      { label: 'E-books', to: '/ebooks' },
       { label: 'Featured', to: '/books?featured=1' },
       { label: 'Coming Soon', to: '/books?status=coming_soon' },
     ],
@@ -21,10 +22,20 @@ const COLUMNS = [
   {
     heading: 'SUPPORT',
     links: [
-      { label: 'Help', to: '/about#help' },
+      { label: 'Track Order', to: '/track' },
+      { label: 'FAQ', to: '/faq' },
       { label: 'Contact', to: '/contact' },
-      { label: 'Terms', to: '/about#terms' },
-      { label: 'Privacy', to: '/about#privacy' },
+      { label: 'Help', to: '/about#help' },
+    ],
+  },
+  {
+    heading: 'LEGAL',
+    links: [
+      { label: 'Privacy Policy', to: '/legal/privacy' },
+      { label: 'Terms & Conditions', to: '/legal/terms' },
+      { label: 'Refund Policy', to: '/legal/refunds' },
+      { label: 'Delivery Policy', to: '/legal/delivery' },
+      { label: 'E-book Usage Terms', to: '/legal/ebooks-usage' },
     ],
   },
 ];

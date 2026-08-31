@@ -400,6 +400,37 @@ p {
   border-color: var(--sns-muted-2);
 }
 
+.chip-ghost {
+  color: var(--sns-text-muted);
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------------------------ */
+/* Admin order modal                                                   */
+/* ------------------------------------------------------------------ */
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(16, 19, 28, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  overflow-y: auto;
+}
+
+.admin-modal {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--sns-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 620px;
+  width: 100%;
+  padding: var(--space-6);
+}
+
 /* ------------------------------------------------------------------ */
 /* Page scaffolding                                                    */
 /* ------------------------------------------------------------------ */
@@ -454,6 +485,7 @@ p {
 .text-center { text-align: center; }
 
 .mt-0 { margin-top: 0; }
+.mt-1 { margin-top: var(--space-1); }
 .mt-2 { margin-top: var(--space-2); }
 .mt-3 { margin-top: var(--space-3); }
 .mt-4 { margin-top: var(--space-4); }
@@ -465,6 +497,8 @@ p {
 .mb-3 { margin-bottom: var(--space-3); }
 .mb-4 { margin-bottom: var(--space-4); }
 .mb-5 { margin-bottom: var(--space-5); }
+.mb-6 { margin-bottom: var(--space-6); }
+.ml-1 { margin-left: var(--space-1); }
 
 .hide-desktop { display: inline-flex; }
 

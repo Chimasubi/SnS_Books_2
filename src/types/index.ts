@@ -144,6 +144,9 @@ export interface ReadingProgress {
   position: number;
   percentage: number;
   lastReadAt: string;
+  /** Commerce/slug-keyed variant (used when a Supabase backend is active). */
+  bookSlug?: string;
+  chapterSlug?: string;
 }
 
 export interface Bookmark {
@@ -233,4 +236,163 @@ export interface PaymentOption {
   providerName: string;
   methods: PaymentMethodInfo[];
   currencies: CurrencyCode[];
+}
+
+/* ------------------------------------------------------------------ */
+/* Commerce (Supabase-backed) types                                    */
+/* ------------------------------------------------------------------ */
+
+export type EditionType = 'physical' | 'ebook' | 'bundle';
+
+export interface ProductEdition {
+  type: EditionType;
+  label: string;
+  price: number;
+  currency: CurrencyCode;
+  stock: number | null; // null = unlimited
+  preorder: boolean;
+}
+
+export type ProductStatus = 'live' | 'draft' | 'preorder' | 'out_of_stock';
+
+export interface CatalogProduct {
+  id: string;
+  bookSlug: string;
+  bookId: string;
+  title: string;
+  subtitle: string;
+  cover: string | null;
+  category: string;
+  status: ProductStatus;
+  sampleCount: number;
+  editions: ProductEdition[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface StoreOrderItem {
+  bookId: string;
+  bookSlug: string;
+  title: string;
+  edition: EditionType;
+  editionLabel: string;
+  quantity: number;
+  unitPrice: number;
+  currency: CurrencyCode;
+  stockItem: boolean;
+}
+
+export type OrderPaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded' | 'cancelled';
+
+export type FulfilmentStatus =
+  | 'preorder_confirmed'
+  | 'awaiting_processing'
+  | 'processing'
+  | 'packed'
+  | 'dispatched'
+  | 'delivered'
+  | 'cancelled';
+
+export interface StoreOrder {
+  id: string;
+  reference: string;
+  userId: string | null;
+  email: string;
+  status: OrderPaymentStatus;
+  fulfilment: FulfilmentStatus;
+  total: number;
+  currency: CurrencyCode;
+  items: StoreOrderItem[];
+  paymentMethod: string;
+  provider: string;
+  txRef: string | null;
+  customerName: string;
+  phone: string;
+  country: string;
+  region: string;
+  address: string;
+  notes: string | null;
+  marketingConsent: boolean;
+  couponCode: string | null;
+  discount: number;
+  courierRef: string | null;
+  isPreorder: boolean;
+  createdAt: string;
+  paidAt: string | null;
+  updatedAt: string;
+}
+
+export type PaymentRecordStatus = 'created' | 'pending' | 'confirmed' | 'failed';
+
+export interface PaymentRecord {
+  id: string;
+  orderId: string;
+  userId: string | null;
+  txRef: string;
+  provider: string;
+  method: string;
+  amount: number;
+  currency: CurrencyCode;
+  status: PaymentRecordStatus;
+  createdAt: string;
+  confirmedAt: string | null;
+}
+
+export interface EntitlementRow {
+  id: string;
+  userId: string;
+  bookSlug: string;
+  orderId: string | null;
+  grantedAt: string;
+  revoked: boolean;
+}
+
+export interface ReadingProgressRow {
+  userId: string;
+  bookSlug: string;
+  chapterSlug: string;
+  position: number;
+  percentage: number;
+  lastReadAt: string;
+}
+
+export interface BookmarkRow {
+  id: string;
+  userId: string;
+  bookSlug: string;
+  chapterSlug: string;
+  chapterTitle: string;
+  position: number;
+  note: string | null;
+  createdAt: string;
+}
+
+export interface Profile {
+  id: string;
+  name: string;
+  phone: string;
+  country: string;
+  region: string;
+  address: string;
+  role: Role;
+  marketingConsent: boolean;
+  disabled: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CouponRow {
+  id: string;
+  code: string;
+  percentOff: number;
+  active: boolean;
+}
+
+export interface FaqRow {
+  id: string;
+  section: string;
+  question: string;
+  answer: string;
+  sort: number;
+  active: boolean;
 }

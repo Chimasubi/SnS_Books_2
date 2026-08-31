@@ -129,6 +129,7 @@ export function ReaderPage() {
         recordProgress({
           userId,
           bookId: access.book.id,
+          bookSlug: access.book.slug,
           chapterId: access.chapter.id,
           position: Math.round(el.scrollTop),
           percentage: Math.min(100, Math.round(fraction * 100)),

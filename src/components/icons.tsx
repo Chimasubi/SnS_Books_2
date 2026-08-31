@@ -157,6 +157,27 @@ export function IconClock({ size = 20, ...props }: IconProps) {
   );
 }
 
+export function IconTruck({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <path d="M1 5h11v11H1z" />
+      <path d="M12 8h4l3 3v5h-7" />
+      <circle cx="6" cy="18.5" r="1.5" />
+      <circle cx="16" cy="18.5" r="1.5" />
+    </svg>
+  );
+}
+
+export function IconPackage({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <path d="m21 8-9-5-9 5v8l9 5 9-5z" />
+      <path d="m3 8 9 5 9-5" />
+      <path d="M12 13v8" />
+    </svg>
+  );
+}
+
 export function IconLock({ size = 20, ...props }: IconProps) {
   return (
     <svg {...base(size)} {...props}>

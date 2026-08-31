@@ -750,8 +750,92 @@
   padding-top: var(--space-3);
 }
 
+.book-card-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sns-orange);
+  color: #ffffff;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-wide);
+}
+
+.book-card-meta {
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--sns-text-muted);
+}
+
 .book-card-skeleton .book-card-body {
   gap: var(--space-3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Legal pages                                                         */
+/* ------------------------------------------------------------------ */
+
+.legal-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-6);
+  padding-bottom: var(--space-7);
+}
+
+.legal-side {
+  position: sticky;
+  top: var(--space-6);
+  align-self: start;
+}
+
+.legal-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.legal-link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--sns-text-muted);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.legal-link:hover {
+  background: var(--sns-elevated);
+  color: var(--sns-text);
+}
+
+.legal-link-active {
+  background: var(--sns-orange-soft);
+  color: var(--sns-orange);
+  font-weight: var(--fw-semibold);
+}
+
+.legal-content {
+  max-width: 720px;
+}
+
+@media (max-width: 768px) {
+  .legal-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .legal-side {
+    position: static;
+  }
+  .legal-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }
 
 /* ------------------------------------------------------------------ */
