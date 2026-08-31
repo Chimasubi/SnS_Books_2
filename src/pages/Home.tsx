@@ -91,11 +91,15 @@ export function Home() {
               </div>
               <div className="portrait">
                 <img
-                  src="/walker/portrait.svg"
-                  alt={`Portrait placeholder of ${AUTHOR_NAME}`}
-                  width={800}
-                  height={1000}
+                  src="/walker/portrait.jpg"
+                  alt={`${AUTHOR_NAME} — author portrait`}
+                  width={1440}
+                  height={1920}
                   loading="eager"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = '/walker/portrait.svg';
+                  }}
                 />
               </div>
             </div>

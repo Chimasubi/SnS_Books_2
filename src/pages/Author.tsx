@@ -55,7 +55,10 @@ export function Author() {
                 className="author-portrait-img"
                 src={AUTHOR_PORTRAIT}
                 alt={`${author.name} — ${AUTHOR_ALIAS}`}
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = '/walker/portrait.svg';
+                }}
               />
               <span className="author-portrait-placeholder">SNS</span>
             </div>
@@ -140,4 +143,4 @@ export function Author() {
   );
 }
 
-const AUTHOR_PORTRAIT = '/walker/portrait.svg';
+const AUTHOR_PORTRAIT = '/walker/portrait.jpg';

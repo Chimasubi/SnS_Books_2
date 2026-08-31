@@ -689,3 +689,58 @@ body::after {
     transform: none !important;
   }
 }
+/* ------------------------------------------------------------------ */
+/* Vitality & micro-interactions                                       */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: var(--sns-orange);
+  color: #ffffff;
+}
+
+/* Slim, warm scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 19, 28, 0.16);
+  border-radius: 999px;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 106, 0, 0.55);
+}
+
+/* Bookmark "pop" spring when a book is saved */
+@keyframes bookmark-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  55% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.book-card-save.saved svg {
+  animation: bookmark-pop 0.45s var(--ease-spring);
+}
