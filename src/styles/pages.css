@@ -118,39 +118,15 @@
 
 .portrait {
   position: relative;
-  width: min(360px, 74vw);
+  width: min(380px, 76vw);
   aspect-ratio: 4 / 5;
-  border-radius: 46% 18% 48% 20% / 22% 28% 20% 30%;
+  border-radius: 20px;
   overflow: hidden;
   isolation: isolate;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  animation: portrait-float 7s var(--ease-in-out) infinite alternate;
-  will-change: transform;
-  box-shadow: var(--shadow-2), 0 30px 80px -40px var(--sns-orange-glow);
-}
-
-.portrait::before {
-  content: '';
-  position: absolute;
-  inset: -14% -10% -24% -10%;
-  z-index: 0;
-  background: radial-gradient(58% 54% at 50% 46%, rgba(255, 106, 0, 0.22), rgba(255, 122, 36, 0) 68%);
-  filter: blur(30px);
-  pointer-events: none;
-  animation: portrait-glow 9s var(--ease-in-out) infinite alternate;
-  will-change: transform;
-}
-
-@keyframes portrait-glow {
-  from {
-    opacity: 0.7;
-    transform: translateX(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(6px);
-  }
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.92) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.92) 88%, transparent 100%);
+  border: 1px solid rgba(16, 19, 28, 0.08);
+  box-shadow: var(--shadow-2);
 }
 
 .portrait img {
@@ -169,25 +145,9 @@
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(160deg, rgba(255, 106, 0, 0.14), rgba(255, 106, 0, 0) 42% 58%, rgba(255, 114, 20, 0.2)),
-    linear-gradient(to top, rgba(255, 238, 218, 0.85), rgba(255, 238, 218, 0) 34%);
+    linear-gradient(168deg, rgba(255, 106, 0, 0.12), rgba(255, 106, 0, 0) 34% 66%, rgba(255, 118, 22, 0.16)),
+    linear-gradient(to top, rgba(255, 238, 218, 0.9), rgba(255, 238, 218, 0) 34%);
   mix-blend-mode: multiply;
-}
-
-@keyframes portrait-float {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-10px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait,
-  .portrait::before {
-    animation: none;
-  }
 }
 
 .portrait-caption {
@@ -710,16 +670,18 @@
 .author-portrait {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: 26% 12% 28% 12% / 16% 20% 16% 22%;
+  border-radius: 20px;
   background:
     radial-gradient(circle at 30% 20%, rgba(255, 106, 0, 0.2), transparent 60%),
     var(--sns-elevated);
-  border: 1px solid var(--sns-border);
+  border: 1px solid rgba(16, 19, 28, 0.08);
   display: grid;
   place-items: center;
   overflow: hidden;
   isolation: isolate;
-  box-shadow: var(--shadow-2), 0 30px 70px -42px var(--sns-orange-glow);
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.92) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.92) 88%, transparent 100%);
+  box-shadow: var(--shadow-2);
 }
 
 .author-portrait::after {
@@ -729,8 +691,8 @@
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(160deg, rgba(255, 106, 0, 0.16), rgba(255, 106, 0, 0) 45% 60%, rgba(255, 114, 20, 0.22)),
-    linear-gradient(to top, rgba(255, 238, 218, 0.9), rgba(255, 238, 218, 0) 30%);
+    linear-gradient(168deg, rgba(255, 106, 0, 0.12), rgba(255, 106, 0, 0) 34% 66%, rgba(255, 118, 22, 0.16)),
+    linear-gradient(to top, rgba(255, 238, 218, 0.9), rgba(255, 238, 218, 0) 34%);
   mix-blend-mode: multiply;
 }
 
