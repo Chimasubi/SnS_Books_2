@@ -112,6 +112,40 @@ export async function getProductByBookId(bookId: string): Promise<CatalogProduct
   return book ? demoProductFromBook(book) : null;
 }
 
+/** Admin: list all products including drafts. */
+export async function listAllProducts(): Promise<CatalogProduct[]> {
+  if (isSupabaseConfigured()) {
+    const { data, error } = await requireSupabase()
+      .from('book_products')
+      .select('*')
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    return (data ?? []).map((r) => mapRow(r as Record<string, unknown>));
+  }
+  return db.read<Book>('books').map((b) => demoProductFromBook(b));
+}
+
+/** Admin: persist a product's commerce fields (editions, status, sample count). */
+export async function updateProduct(input: {
+  bookSlug: string;
+  editions: ProductEdition[];
+  status?: CatalogProduct['status'];
+  sampleCount?: number;
+}): Promise<void> {
+  if (isSupabaseConfigured()) {
+    const payload: Record<string, unknown> = { editions: input.editions };
+    if (input.status !== undefined) payload.status = input.status;
+    if (input.sampleCount !== undefined) payload.sample_count = input.sampleCount;
+    const { error } = await requireSupabase()
+      .from('book_products')
+      .update(payload)
+      .eq('book_slug', input.bookSlug);
+    if (error) throw error;
+    return;
+  }
+  // Demo store has no standalone product row; nothing to persist.
+}
+
 /* ------------------------------------------------------------------ */
 /* Coupons                                                             */
 /* ------------------------------------------------------------------ */

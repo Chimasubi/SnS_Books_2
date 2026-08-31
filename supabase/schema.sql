@@ -65,6 +65,37 @@ create trigger on_auth_user_created
 create policy "profiles_select_own" on public.profiles for select using (auth.uid() = id or public.is_admin());
 create policy "profiles_update_own" on public.profiles for update using (auth.uid() = id or public.is_admin()) with check (auth.uid() = id or public.is_admin());
 
+-- Admin-only helper returning profiles joined with auth email, and accounts
+-- for users who have registered but whose profile row has not yet been created.
+create or replace function public.admin_list_users()
+returns table (
+  id uuid,
+  name text,
+  email text,
+  country text,
+  role text,
+  disabled boolean,
+  created_at timestamptz
+)
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select
+    p.id,
+    p.name,
+    u.email,
+    p.country,
+    p.role,
+    p.disabled,
+    coalesce(p.created_at, u.created_at)
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  where public.is_admin()
+  order by p.created_at desc nulls last;
+$$;
+
 -- ---------------------------------------------------------------------
 -- Products (catalogue reflects seed content; commerce data lives here)
 -- editions: jsonb array [{type,label,price,currency,stock(integer|null),preorder}]

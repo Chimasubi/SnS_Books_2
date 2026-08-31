@@ -1,22 +1,73 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getDashboardStats } from '@/services/analytics.service';
-import { EmptyState } from '@/components/ui';
+import { listAllOrders } from '@/services/orders.service';
+import { listAllProducts } from '@/services/products.service';
+import { listUserProfiles } from '@/services/auth.service';
+import { Skeleton } from '@/components/ui';
 import { formatMoney, formatNumber } from '@/lib/format';
 import { IconBook, IconUsers, IconDollar, IconChart, IconArrowRight } from '@/components/icons';
-import { useMemo } from 'react';
+import type { StoreOrder } from '@/types';
+
+type Stats = {
+  orders: number;
+  revenue: number;
+  recentOrders: StoreOrder[];
+  popularBook: { title: string; count: number } | null;
+};
 
 export function AdminDashboard() {
-  const stats = useMemo(() => getDashboardStats(), []);
+  const [bookCount, setBookCount] = useState<number | null>(null);
+  const [userCount, setUserCount] = useState<number | null>(null);
+  const [stats, setStats] = useState<Stats>({ orders: 0, revenue: 0, recentOrders: [], popularBook: null });
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const [products, users, orders] = await Promise.all([
+        listAllProducts().catch(() => []),
+        listUserProfiles().catch(() => []),
+        listAllOrders().catch(() => []),
+      ]);
+      if (!active) return;
+      const paidOrders = orders.filter((o) => o.status === 'paid');
+      const revenue = paidOrders.reduce((sum, o) => sum + (o.currency === 'TZS' ? o.total : 0), 0);
+      const counts = new Map<string, number>();
+      for (const o of paidOrders) {
+        for (const item of o.items) {
+          counts.set(item.title, (counts.get(item.title) ?? 0) + item.quantity);
+        }
+      }
+      let popularBook: Stats['popularBook'] = null;
+      for (const [title, count] of counts) {
+        if (!popularBook || count > popularBook.count) popularBook = { title, count };
+      }
+      setBookCount(products.length);
+      setUserCount(users.length);
+      setStats({
+        orders: orders.length,
+        revenue,
+        recentOrders: orders.slice(0, 6),
+        popularBook,
+      });
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (bookCount === null || userCount === null) {
+    return <Skeleton style={{ height: 320 }} />;
+  }
 
   const cards = [
-    { label: 'Books', value: formatNumber(stats.books), icon: <IconBook size={20} />, to: '/admin/books' },
-    { label: 'Users', value: formatNumber(stats.users), icon: <IconUsers size={20} />, to: '/admin/users' },
-    { label: 'Sales', value: formatNumber(stats.orders), icon: <IconDollar size={20} />, to: '/admin/orders' },
+    { label: 'Books', value: formatNumber(bookCount), icon: <IconBook size={20} />, to: '/admin/books' },
+    { label: 'Users', value: formatNumber(userCount), icon: <IconUsers size={20} />, to: '/admin/users' },
+    { label: 'Orders', value: formatNumber(stats.orders), icon: <IconDollar size={20} />, to: '/admin/orders' },
     {
-      label: 'Revenue',
+      label: 'Revenue (TZS)',
       value: stats.revenue > 0 ? formatMoney(stats.revenue, 'TZS') : 'TZS 0',
       icon: <IconChart size={20} />,
-      to: '/admin/analytics',
+      to: '/admin/orders',
     },
   ];
 
@@ -40,9 +91,7 @@ export function AdminDashboard() {
           </div>
           <div className="table-wrap">
             {stats.recentOrders.length === 0 ? (
-              <div className="admin-panel-body">
-                <EmptyState title="No orders yet" body="When readers purchase books, their orders appear here." />
-              </div>
+              <div className="admin-panel-body"><p className="muted">No orders yet. Purchases will appear here.</p></div>
             ) : (
               <table className="table">
                 <thead>
@@ -59,8 +108,8 @@ export function AdminDashboard() {
                     <tr key={o.id}>
                       <td>{o.reference}</td>
                       <td>{o.items[0]?.title}</td>
-                      <td>{formatMoney(o.total.amount, o.total.currency)}</td>
-                      <td><span className="chip chip-success">{o.status}</span></td>
+                      <td>{formatMoney(o.total, o.currency)}</td>
+                      <td><span className={`chip ${o.status === 'paid' ? 'chip-success' : ''}`}>{o.status}</span></td>
                       <td>{new Date(o.createdAt).toLocaleDateString('en-GB')}</td>
                     </tr>
                   ))}
@@ -75,35 +124,17 @@ export function AdminDashboard() {
             <div className="admin-panel-head"><h2>READERS</h2></div>
             <div className="admin-panel-body stack-sm">
               <div className="row-between">
-                <span className="muted">Active readers (last 30d)</span>
-                <strong>{formatNumber(stats.activeReaders)}</strong>
+                <span className="muted">Accounts</span>
+                <strong>{formatNumber(userCount)}</strong>
               </div>
               <div className="row-between">
-                <span className="muted">Reading completion</span>
-                <strong>{stats.completionRate}%</strong>
+                <span className="muted">Total orders</span>
+                <strong>{formatNumber(stats.orders)}</strong>
               </div>
               {stats.popularBook && (
                 <div className="row-between">
                   <span className="muted">Most purchased</span>
-                  <strong>{stats.popularBook.title} · {stats.popularBook.sales}</strong>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="admin-panel">
-            <div className="admin-panel-head"><h2>MOST READ</h2></div>
-            <div className="admin-panel-body">
-              {stats.mostRead.length === 0 ? (
-                <p className="muted">Open books to start collecting reader data.</p>
-              ) : (
-                <div className="stack-sm">
-                  {stats.mostRead.map((m) => (
-                    <div key={m.bookId} className="row-between">
-                      <span className="muted">{m.title}</span>
-                      <strong>{m.reads}</strong>
-                    </div>
-                  ))}
+                  <strong>{stats.popularBook.title} · {stats.popularBook.count}</strong>
                 </div>
               )}
             </div>

@@ -1,11 +1,13 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import type { Book, CurrencyCode } from '@/types';
+import type { Book, CurrencyCode, EditionType, ProductEdition } from '@/types';
 import { db, uid, getSettings } from '@/lib/store';
 import { useToast } from '@/context/ToastContext';
 import { Button, EmptyState } from '@/components/ui';
 import { CoverArt } from '@/components/CoverArt';
 import { IconUpload, IconArrowLeft, IconTrash } from '@/components/icons';
+import { getProductByBookId, updateProduct } from '@/services/products.service';
+import { isSupabaseConfigured } from '@/lib/supabase';
 
 function toSlug(text: string): string {
   return text
@@ -41,6 +43,27 @@ export function AdminBookEdit() {
   });
   const [pdfName, setPdfName] = useState<string | null>(null);
   const [coverName, setCoverName] = useState<string | null>(null);
+  const [editions, setEditions] = useState<ProductEdition[]>([
+    { type: 'physical', label: 'Paperback', price: existing?.price.amount ?? 15000, currency: existing?.price.currency ?? 'TZS', stock: null, preorder: false },
+    { type: 'ebook', label: 'E-book', price: Math.round((existing?.price.amount ?? 15000) * 3 / 5), currency: existing?.price.currency ?? 'TZS', stock: null, preorder: false },
+    { type: 'bundle', label: 'Paperback + E-book', price: Math.round((existing?.price.amount ?? 15000) * 8 / 5), currency: existing?.price.currency ?? 'TZS', stock: null, preorder: false },
+  ]);
+
+  useEffect(() => {
+    let active = true;
+    if (id) {
+      getProductByBookId(id).then((product) => {
+        if (active && product && product.editions.length > 0) setEditions(product.editions);
+      }).catch(() => undefined);
+    }
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  const updateEdition = (type: EditionType, key: keyof ProductEdition, value: string | number | boolean) => {
+    setEditions((eds) => eds.map((e) => (e.type === type ? { ...e, [key]: key === 'stock' ? (value === '' ? null : Number(value)) : key === 'price' ? Number(value) : value } : e)));
+  };
 
   const update = (key: string, value: string | number | boolean) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -73,6 +96,15 @@ export function AdminBookEdit() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const now = new Date().toISOString();
+    const persistProduct = () => {
+      const slug = existing?.slug || toSlug(previewBook.title);
+      return updateProduct({
+        bookSlug: slug,
+        editions,
+        status: previewBook.status === 'coming_soon' ? 'preorder' : previewBook.status === 'draft' ? 'draft' : 'live',
+        sampleCount: Number(form.sampleCount) || 0,
+      }).catch(() => undefined);
+    };
     if (isNew) {
       const book: Book = {
         ...previewBook,
@@ -83,6 +115,7 @@ export function AdminBookEdit() {
         cover: existing?.cover ?? null,
       };
       db.insert<Book>('books', book);
+      void persistProduct();
       toast(`Book "${book.title}" created.`, 'success');
       navigate(`/admin/books/${book.id}`);
     } else if (existing) {
@@ -105,7 +138,8 @@ export function AdminBookEdit() {
         updatedAt: now,
       };
       db.upsert<Book>('books', updated);
-      toast('Book updated.', 'success');
+      void persistProduct();
+      toast(isSupabaseConfigured() ? 'Book and commerce details updated.' : 'Book updated.', 'success');
       navigate(`/admin/books/${updated.id}`);
     }
   };
@@ -180,6 +214,36 @@ export function AdminBookEdit() {
               <label className="field-label" htmlFor="b-sample">Sample chapters</label>
               <input id="b-sample" className="input" type="number" min={0} value={form.sampleCount} onChange={(e) => update('sampleCount', Number(e.target.value))} />
             </div>
+          </div>
+
+          <div style={{ paddingTop: 'var(--space-4)', borderTop: '1px solid var(--sns-border)', marginTop: 'var(--space-2)' }}>
+            <h2 className="mb-3" style={{ fontSize: 'var(--fs-md)' }}>COMMERCE · EDITIONS</h2>
+            <p className="form-note mb-4">Set price, stock and pre-order per edition. Stock blank or 0 = unlimited.</p>
+            {editions.map((ed) => (
+              <div key={ed.type} className="panel panel-pad mb-3">
+                <p className="field-label">{ed.label}</p>
+                <div className="row flex-wrap" style={{ gap: 'var(--space-3)', marginTop: 'var(--space-2)' }}>
+                  <div className="field">
+                    <label className="field-label">Price</label>
+                    <input className="input" type="number" min={0} value={ed.price} onChange={(e) => updateEdition(ed.type, 'price', e.target.value)} />
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Currency</label>
+                    <select className="select" value={ed.currency} onChange={(e) => updateEdition(ed.type, 'currency', e.target.value)}>
+                      {getSettings().currenciesEnabled.map((c) => <option key={c} value={c}>{c}</option>)}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label className="field-label">Stock (blank = unlimited)</label>
+                    <input className="input" type="number" min={0} value={ed.stock ?? ''} onChange={(e) => updateEdition(ed.type, 'stock', e.target.value)} />
+                  </div>
+                </div>
+                <label className="checkbox-row">
+                  <input type="checkbox" checked={ed.preorder} onChange={(e) => updateEdition(ed.type, 'preorder', e.target.checked)} />
+                  Pre-order edition
+                </label>
+              </div>
+            ))}
           </div>
 
           <div className="field">
